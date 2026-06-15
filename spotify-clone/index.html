@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify - Web Player: Music for everyone</title>
+  <link rel="icon" type="image/png" href="https://www.spotify.com/favicon.ico">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="app-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar">
+      
+      <!-- Top Navigation Box -->
+      <div class="sidebar-panel navigation-panel">
+        <a class="nav-link active" id="nav-home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33zm-2-1.732a3 3 0 0 1 3 0l7.5 4.33a2 2 0 0 1 1 1.732V21a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1v-6h-3v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.577a2 2 0 0 1 1-1.732l7.5-4.33z"></path>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a class="nav-link" id="nav-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.533 1.277c-5.18 0-9.407 4.228-9.407 9.408s4.228 9.407 9.407 9.407c2.44 0 4.656-.932 6.31-2.455l3.878 3.878a1 1 0 1 0 1.414-1.414l-3.835-3.835c1.624-1.666 2.64-3.957 2.64-6.486 0-5.18-4.228-9.408-9.407-9.408zm-7.407 9.408c0-4.084 3.323-7.408 7.407-7.408s7.408 3.324 7.408 7.408-3.324 7.407-7.408 7.407-7.407-3.323-7.407-7.407z"></path>
+          </svg>
+          <span>Search</span>
+        </a>
+      </div>
+      
+      <!-- Bottom Library Box -->
+      <div class="sidebar-panel library-panel">
+        
+        <!-- Library Header -->
+        <div class="library-header">
+          <button class="library-header-btn" id="sidebar-toggle-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM15.5 2.134A1 1 0 0 1 16.5 3v18a1 1 0 0 1-2 0V3a1 1 0 0 1 1-.866zM21 2h-3a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"></path>
+            </svg>
+            <span>Your Library</span>
+          </button>
+          <div class="library-actions">
+            <button class="library-icon-btn" aria-label="Create playlist">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15.25 8a.75.75 0 0 1-.75.75H8.75v5.75a.75.75 0 0 1-1.5 0V8.75H1.5a.75.75 0 0 1 0-1.5h5.75V1.5a.75.75 0 0 1 1.5 0v5.75h5.75a.75.75 0 0 1 .75.75z"></path></svg>
+            </button>
+            <button class="library-icon-btn" aria-label="Show more">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 2.75a.25.25 0 0 1 .25-.25h2a.25.25 0 0 1 .25.25v10.5a.25.25 0 0 1-.25.25h-2a.25.25 0 0 1-.25-.25V2.75zm-6.5 0a.25.25 0 0 1 .25-.25h2a.25.25 0 0 1 .25.25v10.5a.25.25 0 0 1-.25.25h-2a.25.25 0 0 1-.25-.25V2.75zm-5 0A.25.25 0 0 1 .25 2.5h2a.25.25 0 0 1 .25.25v10.5a.25.25 0 0 1-.25.25H.5a.25.25 0 0 1-.25-.25V2.75z"></path></svg>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Category Filter Tabs -->
+        <div class="library-tabs">
+          <button class="tab-btn active" data-filter="all">Playlists</button>
+          <button class="tab-btn" data-filter="artists">Artists</button>
+          <button class="tab-btn" data-filter="albums">Albums</button>
+        </div>
+        
+        <!-- Library Scroll List -->
+        <div class="library-list-container" id="library-list">
+          <!-- Playlists injected by JavaScript -->
+        </div>
+        
+      </div>
+    </aside>
+    
+    <!-- MAIN CONTENT AREA -->
+    <main id="main-content">
+      
+      <!-- Sticky Top Header -->
+      <header class="main-header" id="main-header">
+        
+        <!-- Left: Back/Forward and Search Input -->
+        <div class="header-navigation">
+          <button class="nav-arrow" id="btn-back" aria-label="Go back">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.03.47a.75.75 0 0 1 0 1.06L4.56 8l6.47 6.47a.75.75 0 1 1-1.06 1.06L2.44 8 9.97.47a.75.75 0 0 1 1.06 0z"></path></svg>
+          </button>
+          <button class="nav-arrow" id="btn-forward" aria-label="Go forward">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.97.47a.75.75 0 0 0 0 1.06L11.44 8l-6.47 6.47a.75.75 0 1 0 1.06 1.06L13.56 8 6.03.47a.75.75 0 0 0-1.06 0z"></path></svg>
+          </button>
+          
+          <!-- Search Bar Container -->
+          <div class="search-bar-container" id="search-input-container">
+            <span class="search-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.533 1.277c-5.18 0-9.407 4.228-9.407 9.408s4.228 9.407 9.407 9.407c2.44 0 4.656-.932 6.31-2.455l3.878 3.878a1 1 0 1 0 1.414-1.414l-3.835-3.835c1.624-1.666 2.64-3.957 2.64-6.486 0-5.18-4.228-9.408-9.407-9.408zm-7.407 9.408c0-4.084 3.323-7.408 7.407-7.408s7.408 3.324 7.408 7.408-3.324 7.407-7.408 7.407-7.407-3.323-7.407-7.407z"></path></svg>
+            </span>
+            <input type="text" class="search-bar-input" id="search-input" placeholder="What do you want to play?" autocomplete="off">
+          </div>
+        </div>
+        
+        <!-- Right: Profile Info -->
+        <div class="header-user">
+          <button class="user-profile-btn" aria-label="User profile">
+            <span class="user-avatar">S</span>
+            <span class="user-name">Shree</span>
+          </button>
+        </div>
+        
+      </header>
+      
+      <!-- Main Page Scrollable Body -->
+      <div class="main-scroll-container" id="scroll-container">
+        
+        <!-- DEFAULT HOME VIEW -->
+        <div id="home-view">
+          
+          <!-- Shelf 1: Recently Played -->
+          <section class="content-shelf">
+            <div class="shelf-header">
+              <h2 class="shelf-title">Recently Played</h2>
+              <div class="carousel-controls">
+                <button class="carousel-btn btn-prev" data-target="shelf-recent" aria-label="Scroll left">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.03.47a.75.75 0 0 1 0 1.06L4.56 8l6.47 6.47a.75.75 0 1 1-1.06 1.06L2.44 8 9.97.47a.75.75 0 0 1 1.06 0z"></path></svg>
+                </button>
+                <button class="carousel-btn btn-next" data-target="shelf-recent" aria-label="Scroll right">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.97.47a.75.75 0 0 0 0 1.06L11.44 8l-6.47 6.47a.75.75 0 1 0 1.06 1.06L13.56 8 6.03.47a.75.75 0 0 0-1.06 0z"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="shelf-cards-container" id="shelf-recent">
+              <!-- Cards dynamically injected -->
+            </div>
+          </section>
+          
+          <!-- Shelf 2: Made For You -->
+          <section class="content-shelf">
+            <div class="shelf-header">
+              <h2 class="shelf-title">Made For You</h2>
+              <div class="carousel-controls">
+                <button class="carousel-btn btn-prev" data-target="shelf-foryou" aria-label="Scroll left">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.03.47a.75.75 0 0 1 0 1.06L4.56 8l6.47 6.47a.75.75 0 1 1-1.06 1.06L2.44 8 9.97.47a.75.75 0 0 1 1.06 0z"></path></svg>
+                </button>
+                <button class="carousel-btn btn-next" data-target="shelf-foryou" aria-label="Scroll right">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.97.47a.75.75 0 0 0 0 1.06L11.44 8l-6.47 6.47a.75.75 0 1 0 1.06 1.06L13.56 8 6.03.47a.75.75 0 0 0-1.06 0z"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="shelf-cards-container" id="shelf-foryou">
+              <!-- Cards dynamically injected -->
+            </div>
+          </section>
+          
+          <!-- Shelf 3: Bollywood Classics -->
+          <section class="content-shelf">
+            <div class="shelf-header">
+              <h2 class="shelf-title">Bollywood Classics</h2>
+              <div class="carousel-controls">
+                <button class="carousel-btn btn-prev" data-target="shelf-bollywood" aria-label="Scroll left">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.03.47a.75.75 0 0 1 0 1.06L4.56 8l6.47 6.47a.75.75 0 1 1-1.06 1.06L2.44 8 9.97.47a.75.75 0 0 1 1.06 0z"></path></svg>
+                </button>
+                <button class="carousel-btn btn-next" data-target="shelf-bollywood" aria-label="Scroll right">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.97.47a.75.75 0 0 0 0 1.06L11.44 8l-6.47 6.47a.75.75 0 1 0 1.06 1.06L13.56 8 6.03.47a.75.75 0 0 0-1.06 0z"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="shelf-cards-container" id="shelf-bollywood">
+              <!-- Cards dynamically injected -->
+            </div>
+          </section>
+          
+        </div>
+        
+        <!-- SEARCH VIEW (hidden by default) -->
+        <div id="search-view" class="search-results-container">
+          <h2 class="search-section-title">Search Results</h2>
+          <div class="search-grid" id="search-grid">
+            <!-- Filtered cards injected here -->
+          </div>
+        </div>
+        
+        <!-- PLAYLIST DETAIL VIEW (hidden by default) -->
+        <div id="playlist-detail-view" style="display: none;">
+          <!-- Injected dynamically on card click -->
+        </div>
+        
+      </div>
+      
+      <!-- LYRICS OVERLAY -->
+      <div id="lyrics-overlay" class="lyrics-overlay-container">
+        <div class="lyrics-header-row">
+          <span class="lyrics-title-text">Lyrics</span>
+          <button class="lyrics-close-btn" id="btn-close-lyrics" aria-label="Close lyrics">✕</button>
+        </div>
+        <div class="lyrics-body" id="lyrics-body-content">
+          <!-- Lyrics lines injected by JS -->
+        </div>
+      </div>
+      
+    </main>
+    
+    <!-- BOTTOM PLAYBACK BAR -->
+    <footer id="player-bar">
+      
+      <!-- Left: Song details -->
+      <div class="player-left">
+        <img src="assets/lofi_chill.png" alt="Song art" class="current-track-img" id="track-art">
+        <div class="current-track-info">
+          <div class="current-track-title" id="track-title">Select a track</div>
+          <div class="current-track-artist" id="track-artist">Artist</div>
+        </div>
+        <button class="track-action-btn" id="btn-like" aria-label="Like song">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1.69 2A4.582 4.582 0 0 1 8 2.023 4.583 4.583 0 0 1 14.31 2c1.908 0 3.19 1.612 3.19 3.655 0 2.898-2.616 5.568-6.938 9.58a.75.75 0 0 1-1.124 0C5.126 11.223 2.51 8.553 2.51 5.655 2.51 3.612 3.792 2 5.69 2c1.02 0 1.944.394 2.656 1.055A2.327 2.327 0 0 0 8 3.5a2.327 2.327 0 0 0-.346-.445A3.498 3.498 0 0 0 5.69.5C2.79.5.5 2.855.5 5.655c0 3.55 3.02 6.55 7.038 10.288a.75.75 0 0 0 1.06 0c4.017-3.737 7.038-6.737 7.038-10.288C15.5 2.855 13.21.5 10.31.5c-1.393 0-2.673.714-3.5 1.874A4.57 4.57 0 0 0 8 1.5 4.582 4.582 0 0 0 1.69.5C1.06.5 0 1.06 0 1.69v12.62c0 .63 1.06 1.19 1.69 1.19h12.62c.63 0 1.19-.56 1.19-1.19V1.69c0-.63-.56-1.19-1.19-1.19H1.69z"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Center: Playback controls -->
+      <div class="player-center">
+        
+        <div class="playback-controls">
+          <button class="control-btn" id="btn-shuffle" aria-label="Shuffle">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.151.922a.75.75 0 1 0-1.06 1.06L13.109 3H11.16a3.75 3.75 0 0 0-2.84 1.3L4.3 9.471a2.25 2.25 0 0 1-1.704.779H1a.75.75 0 0 0 0 1.5h1.596a3.75 3.75 0 0 0 2.84-1.3l4.02-5.171a2.25 2.25 0 0 1 1.704-.779h1.948l-1.018 1.018a.75.75 0 1 0 1.06 1.06l2.3-2.3a.75.75 0 0 0 0-1.06l-2.3-2.3zM1.75 4.75a.75.75 0 0 1-.75-.75V3a.75.75 0 0 1 .75-.75h1.596a3.75 3.75 0 0 1 2.84 1.3l1.193 1.534a.75.75 0 1 1-1.193.908L5.244 3.779A2.25 2.25 0 0 0 3.54 3H1.75v1.75zM15 13a.75.75 0 0 1-.75.75h-1.948l1.018 1.018a.75.75 0 1 1-1.06 1.06l-2.3-2.3a.75.75 0 0 1 0-1.06l2.3-2.3a.75.75 0 1 1 1.06 1.06L12.302 11.5h1.948A.75.75 0 0 1 15 13z"></path></svg>
+          </button>
+          <button class="control-btn" id="btn-prev" aria-label="Previous">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.3 1a.7.7 0 0 1 .7.7v5.09L9.9 1.86a.7.7 0 0 1 1.1.57v11.14a.7.7 0 0 1-1.1.57L4 9.21v5.09a.7.7 0 0 1-1.4 0V1.7a.7.7 0 0 1 .7-.7z"></path></svg>
+          </button>
+          <button class="control-btn play-pause-btn" id="btn-play-pause" aria-label="Play">
+            <svg id="play-pause-svg" viewBox="0 0 16 16" aria-hidden="true">
+              <!-- Play icon path by default -->
+              <path d="M3 1.713a.7.7 0 0 1 1.05-.607l10.89 6.288a.7.7 0 0 1 0 1.212L4.05 14.894A.7.7 0 0 1 3 14.288V1.713z"></path>
+            </svg>
+          </button>
+          <button class="control-btn" id="btn-next" aria-label="Next">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.7 1a.7.7 0 0 0-.7.7v5.09L6.1 1.86a.7.7 0 0 0-1.1.57v11.14a.7.7 0 0 0 1.1.57L12 9.21v5.09a.7.7 0 0 0 1.4 0V1.7a.7.7 0 0 0-.7-.7z"></path></svg>
+          </button>
+          <button class="control-btn" id="btn-repeat" aria-label="Repeat">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4.75A3.75 3.75 0 0 1 3.75 1h8.5A3.75 3.75 0 0 1 16 4.75v5a3.75 3.75 0 0 1-3.75 3.75H9.81l1.018 1.018a.75.75 0 1 1-1.06 1.06l-2.3-2.3a.75.75 0 0 1 0-1.06l2.3-2.3a.75.75 0 1 1 1.06 1.06L9.81 12h2.44A2.25 2.25 0 0 0 14.5 9.75v-5A2.25 2.25 0 0 0 12.25 2.5h-8.5A2.25 2.25 0 0 0 1.5 4.75v5A2.25 2.25 0 0 0 3.75 12H5v1.5H3.75A3.75 3.75 0 0 1 0 9.75v-5z"></path></svg>
+          </button>
+        </div>
+        
+        <!-- Progress seek slider -->
+        <div class="progress-bar-container">
+          <span class="progress-time" id="progress-current">0:00</span>
+          <div class="slider-wrapper" id="progress-slider-wrapper">
+            <input type="range" class="custom-slider" id="progress-input" min="0" max="100" value="0">
+            <div class="slider-fill" id="progress-slider-fill"></div>
+          </div>
+          <span class="progress-time end" id="progress-duration">0:00</span>
+        </div>
+        
+      </div>
+      
+      <!-- Right: Volume & Utilities -->
+      <div class="player-right">
+        <!-- Lyrics button -->
+        <button class="track-action-btn" id="btn-lyrics-toggle" aria-label="Lyrics">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h8zm0 1.5H4a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM5 4.5h6v1.5H5V4.5zm0 3.5h6v1.5H5V8zm0 3.5h4V13H5v-1.5z"></path></svg>
+        </button>
+        <!-- Queue button -->
+        <button class="track-action-btn" aria-label="Queue">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 15H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1zm-1-1.5V3H2v10.5h12zm-3-8H4V4h7v1.5zm0 3H4V7h7v1.5zm-3 3H4v-1.5h4V10z"></path></svg>
+        </button>
+        <!-- Speaker / Volume -->
+        <div class="volume-container">
+          <button class="track-action-btn" id="btn-mute" aria-label="Mute">
+            <svg id="volume-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <!-- Full volume icon path -->
+              <path d="M9.741.85a.75.75 0 0 1 .461.689v13.041a.75.75 0 0 1-1.21.589L4.05 11.125H1.69a.75.75 0 0 1-.69-.75V5.625a.75.75 0 0 1 .69-.75H4.05L8.992.26a.75.75 0 0 1 .749.59zM9 2.21l-4.258 3.48a.75.75 0 0 1-.482.175H2.5v4.25H4.26a.75.75 0 0 1 .482.175L9 13.77V2.21zm4.4 2.593A5.474 5.474 0 0 1 15 8.5c0 1.488-.593 2.839-1.55 3.827l-.98-.98a4.086 4.086 0 0 0 1.03-2.847c0-1.096-.43-2.093-1.12-2.847l1.02-.85zm-2.02 1.7A2.737 2.737 0 0 1 12 8.5c0 .762-.31 1.45-.81 1.946l-.99-.99a1.34 1.34 0 0 0 .3-.956c0-.363-.146-.693-.38-.934l.86-.976z"></path>
+            </svg>
+          </button>
+          <div class="slider-wrapper" id="volume-slider-wrapper">
+            <input type="range" class="custom-slider" id="volume-input" min="0" max="100" value="80">
+            <div class="slider-fill" id="volume-slider-fill"></div>
+          </div>
+        </div>
+        <!-- Fullscreen -->
+        <button class="track-action-btn" id="btn-fullscreen" aria-label="Fullscreen">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.53 9.47a.75.75 0 0 1 0 1.06l-2.72 2.72h2.44a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75V10.5a.75.75 0 0 1 1.5 0v2.44l2.72-2.72a.75.75 0 0 1 1.06 0zm2.94-2.94a.75.75 0 0 1 0-1.06l2.72-2.72h-2.44a.75.75 0 0 1 0-1.5h3.5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0V3.56l-2.72 2.72a.75.75 0 0 1-1.06 0z"></path></svg>
+        </button>
+      </div>
+      
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav id="mobile-nav">
+      <button class="mobile-nav-btn active" id="mobile-nav-home-btn" aria-label="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33zm-2-1.732a3 3 0 0 1 3 0l7.5 4.33a2 2 0 0 1 1 1.732V21a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1v-6h-3v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.577a2 2 0 0 1 1-1.732l7.5-4.33z"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="mobile-nav-btn" id="mobile-nav-search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.533 1.277c-5.18 0-9.407 4.228-9.407 9.408s4.228 9.407 9.407 9.407c2.44 0 4.656-.932 6.31-2.455l3.878 3.878a1 1 0 1 0 1.414-1.414l-3.835-3.835c1.624-1.666 2.64-3.957 2.64-6.486 0-5.18-4.228-9.408-9.407-9.408zm-7.407 9.408c0-4.084 3.323-7.408 7.407-7.408s7.408 3.324 7.408 7.408-3.324 7.407-7.408 7.407-7.407-3.323-7.407-7.407z"></path>
+        </svg>
+        <span>Search</span>
+      </button>
+    </nav>
+
+    </footer>
+    
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="audio-player"></audio>
+    
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
